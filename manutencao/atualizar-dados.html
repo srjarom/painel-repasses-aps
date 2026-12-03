@@ -8,20 +8,23 @@
 <link rel="stylesheet" href="../site/css/painel.css">
 <script src="../site/js/tema-inicial.js"></script>
 <style>
-  .mt-hero{background:#09274C;color:#fff;}
-  .mt-hero .in{max-width:1100px;margin:0 auto;padding:28px 30px;}
-  .mt-hero h1{font-size:26px;margin:6px 0 6px;color:#fff;}
-  .mt-hero p{color:#c3d6e2;margin:0;max-width:760px;line-height:1.5;}
-  .mt-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lightblue);}
-  .mt-warn{display:inline-block;margin-top:12px;font-size:12.5px;background:rgba(224,168,46,.18);border:1px solid rgba(224,168,46,.55);color:#ffe2a8;border-radius:8px;padding:6px 12px;}
-  .mt-stage{max-width:1100px;margin:0 auto;padding:26px 30px 60px;}
-  .mt-step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#09274C;color:#fff;font-size:13px;font-weight:800;margin-right:10px;flex:none;}
-  .card-h h3{display:flex;align-items:center;}
+  .mt-top{background:var(--panel);border-bottom:1px solid var(--line);}
+  .mt-top .in{max-width:1100px;margin:0 auto;padding:20px 30px;}
+  .mt-top h1{font-size:24px;font-weight:800;letter-spacing:-.025em;margin:0 0 6px;color:var(--navy);font-family:var(--font-titulo);}
+  .mt-top p{color:var(--muted);margin:0;max-width:760px;line-height:1.55;font-size:14px;}
+  .mt-top code{background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px;color:var(--ink);}
+  .mt-warn{display:inline-block;margin-top:12px;font-size:12.5px;background:#fef3c7;border:1px solid #eed38a;color:#8a5200;border-radius:8px;padding:6px 12px;}
+  [data-theme="dark"] .mt-warn{background:rgba(243,201,105,.14);color:#f5d584;border-color:rgba(243,201,105,.35);}
+  .mt-stage{max-width:1100px;margin:0 auto;padding:24px 30px 60px;}
+  .mt-step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line-2);color:var(--navy);font-size:13px;font-weight:800;margin-right:10px;flex:none;font-family:var(--font-titulo);}
+  .card-h h2{display:flex;align-items:center;font-size:16px;font-weight:700;letter-spacing:-.015em;margin:0 0 4px;color:var(--navy);font-family:var(--font-titulo);}
   .mt-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
   .mt-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
-  .mt-kv div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;}
-  .mt-kv b{display:block;font-size:20px;font-family:var(--font-titulo);color:var(--ink);}
+  .mt-kv div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .mt-kv b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-titulo);color:var(--navy);font-variant-numeric:tabular-nums;}
   .mt-kv span{font-size:12px;color:var(--muted);}
+  .mt-det{margin-top:12px;}
+  .mt-det summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);padding:6px 0;}
   .mt-log{margin-top:12px;display:grid;gap:8px;}
   .mt-log .ok,.mt-log .er,.mt-log .wa{border-radius:9px;padding:10px 14px;font-size:13px;line-height:1.5;}
   .mt-log .ok{background:var(--chip-green-bg);color:var(--chip-green-fg);}
@@ -29,54 +32,86 @@
   .mt-log .wa{background:var(--chip-amber-bg);color:var(--chip-amber-fg);border:1px solid var(--chip-amber-border);}
   .mt-hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 0 0;}
   .mt-hint a{color:var(--navy);}
-  .mt-params{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:10px;}
-  .mt-params label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:5px;}
-  .mt-params select,.mt-params input{padding:8px 10px;border:1px solid var(--line-2);border-radius:7px;font:inherit;font-size:13.5px;background:var(--card-bg-solid);color:var(--ink);}
-  .mt-params input{min-width:260px;}
+  .mt-params{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:10px;}
+  .mt-params label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:5px;}
+  .mt-params select,.mt-params input{padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;font:inherit;font-size:13px;background:var(--panel);color:var(--ink);}
+  .mt-params select:focus,.mt-params input:focus{border-color:var(--navy);outline:none;}
+  .mt-params input{min-width:240px;}
   .mt-steps-final{margin:14px 0 0;padding-left:20px;line-height:1.7;font-size:13.5px;color:var(--ink);}
-  .mt-steps-final code{background:var(--chip-neutral-bg);padding:1px 6px;border-radius:5px;font-size:12.5px;}
-  .change.disabled{opacity:.45;pointer-events:none;}
+  .mt-steps-final code{background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12.5px;}
+  .change.disabled,.change:disabled{opacity:.45;pointer-events:none;}
   input[type=file]{display:none;}
-  .mt-tab{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;}
-  .mt-tab th,.mt-tab td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);}
-  .mt-tab th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);}
+  .mt-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;}
+  .mt-tab th,.mt-tab td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  .mt-tab th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--panel-2);}
   .mt-tag-alt{background:var(--chip-amber-bg);color:var(--chip-amber-fg);border-radius:6px;padding:2px 8px;font-weight:600;}
+  .mt-nav-actions{display:flex;align-items:center;gap:10px;}
+  .mt-back{font-size:13px;font-weight:600;color:var(--navy);text-decoration:none;padding:7px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--panel);}
+  .mt-back:hover{background:var(--panel-2);border-color:var(--navy);}
 </style>
 </head>
 <body>
-<div class="mt-hero"><div class="in">
-  <div class="mt-kicker">Painel de Repasses APS · Manutenção</div>
-  <h1>Atualizar os dados do painel</h1>
-  <p>Importa os relatórios do SIAPS e a lista de clientes, permite ajustar modalidades e gera os arquivos que vão para <code style="color:#fff">site/dados/</code>. Tudo é processado aqui no seu computador — nada é enviado.</p>
-  <div class="mt-warn">⚠ Uso exclusivo do responsável pelos dados. Esta página (pasta <b>manutencao/</b>) não deve ser publicada no hub.</div>
-</div></div>
+<div class="nav">
+  <div class="in" style="max-width:1100px;">
+    <div class="brand">
+      <img class="gb-logo gb-logo-light" src="../site/img/logo-governanca-brasil-fundo-claro.png" alt="Governança Brasil">
+      <img class="gb-logo gb-logo-dark" src="../site/img/logo-governanca-brasil-fundo-escuro.png" alt="Governança Brasil">
+      <div class="brand-div">
+        <div class="nm">Manutenção · Repasses APS</div>
+      </div>
+    </div>
+    <div class="mt-nav-actions">
+      <a class="mt-back" href="../site/index.html">Abrir painel</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro">
+        <svg class="ic-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="ic-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+<header class="mt-top"><div class="in">
+  <h1>Atualizar dados do Painel de Repasses APS</h1>
+  <p>Importa os relatórios do SIAPS e a lista de clientes, permite ajustar modalidades e gera os arquivos para <code>site/dados/</code>. Tudo é processado localmente no seu computador.</p>
+  <div class="mt-warn">Uso exclusivo do responsável pelos dados. Esta pasta (<b>manutencao/</b>) não deve ser publicada no hub.</div>
+</div></header>
 
-<div class="mt-stage">
+<main class="mt-stage">
 
   <div class="card">
-    <div class="card-h"><h3>Dados publicados hoje</h3><p>O que o painel está mostrando agora (arquivos atuais de site/dados/).</p></div>
-    <div class="card-b"><div class="mt-kv" id="mt-publicado"></div><div id="mt-publicado-tab"></div></div>
+    <div class="card-h"><h2>Dados publicados hoje</h2><p>Resumo dos arquivos atuais em site/dados/.</p></div>
+    <div class="card-b">
+      <div class="mt-kv" id="mt-publicado"></div>
+      <details class="mt-det">
+        <summary>Ver tabela completa dos estados publicados</summary>
+        <div id="mt-publicado-tab"></div>
+      </details>
+    </div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3><span class="mt-step">1</span>Relatórios do SIAPS (um ou vários estados)</h3>
-      <p>No SIAPS público, gere os dois relatórios com os estados desejados (pode marcar vários, ou todos) e o município em branco ("Todos"), em .xlsx: "Vínculo e Acompanhamento Territorial e Qualidade" e "Qualidade – Conceito obtido por indicador". Pode selecionar vários arquivos de uma vez. Cada município vai para o seu estado automaticamente, pelo código IBGE.</p></div>
+    <div class="card-h"><h2><span class="mt-step">1</span>Relatórios do SIAPS (um ou vários estados)</h2>
+      <p>No SIAPS público, gere os dois relatórios em .xlsx com os estados desejados e o município em branco ("Todos"): "Vínculo e Acompanhamento Territorial e Qualidade" e "Qualidade – Conceito obtido por indicador". Você pode selecionar vários arquivos de uma vez.</p></div>
     <div class="card-b">
       <div class="mt-row">
-        <div class="change primary" onclick="document.getElementById('in-siaps').click()">⤒ Selecionar relatórios do SIAPS (.xlsx)</div>
+        <button type="button" class="change primary" onclick="document.getElementById('in-siaps').click()">Selecionar relatórios do SIAPS (.xlsx)</button>
         <input type="file" id="in-siaps" accept=".xlsx,.xls" multiple>
       </div>
-      <p class="mt-hint">Quadrimestres que vierem no arquivo substituem os publicados; os anteriores continuam guardados (o histórico vai crescendo a cada atualização). Passo a passo em <b>docs/ATUALIZAR_OS_DADOS.md</b>.</p>
+      <p class="mt-hint">Quadrimestres que vierem no arquivo substituem os publicados; os anteriores continuam guardados. Passo a passo em <b>docs/ATUALIZAR_OS_DADOS.md</b>.</p>
       <div class="mt-log" id="log-siaps"></div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3><span class="mt-step">2</span>Lista de clientes GOVBR Saúde / Celk</h3>
-      <p>Planilha do comercial com a coluna "Cliente" (ex.: exportação "Visão Geral" com os contratos ativos do parceiro Celk). Só o nome e o código IBGE são guardados — nenhum dado de contrato.</p></div>
+    <div class="card-h"><h2><span class="mt-step">2</span>Lista de clientes GS – Govbr Saúde / Celk</h2>
+      <p>Planilha do comercial com a coluna "Cliente" (ex.: exportação "Visão Geral" com os contratos ativos). Apenas o nome e o código IBGE são guardados, sem dados de contrato.</p></div>
     <div class="card-b">
       <div class="mt-row">
-        <div class="change primary" onclick="document.getElementById('in-clientes').click()">⤒ Selecionar lista de clientes (.xlsx)</div>
+        <button type="button" class="change primary" onclick="document.getElementById('in-clientes').click()">Selecionar lista de clientes (.xlsx)</button>
         <input type="file" id="in-clientes" accept=".xlsx,.xls">
       </div>
       <div class="mt-log" id="log-clientes"></div>
@@ -84,7 +119,7 @@
   </div>
 
   <div class="card">
-    <div class="card-h"><h3><span class="mt-step">3</span>Modalidades por município <span style="font-weight:500;font-size:13px;color:var(--muted);margin-left:8px;">(opcional)</span></h3>
+    <div class="card-h"><h2><span class="mt-step">3</span>Modalidades por município <span style="font-weight:500;font-size:13px;color:var(--muted);margin-left:8px;">(opcional)</span></h2>
       <p>Municípios novos entram com o estrato do Anexo VI (pelo código IBGE) e as modalidades padrão: eAP 30h, eSB II comum, eMulti complementar, eCR I e eAPP Essencial 20h. Ajuste aqui quando souber a modalidade correta.</p></div>
     <div class="card-b">
       <div class="mt-params">
@@ -95,26 +130,26 @@
         <div><label for="pm-emulti">eMulti</label><select id="pm-emulti"><option value="complementar">Complementar</option><option value="ampliada">Ampliada</option><option value="estrategica">Estratégica</option></select></div>
         <div><label for="pm-ecr">eCR</label><select id="pm-ecr"><option value="I">I</option><option value="II">II</option><option value="III">III</option></select></div>
         <div><label for="pm-eapp">eAPP</label><select id="pm-eapp"><option value="ess20">Essencial 20h</option><option value="ess30">Essencial 30h</option><option value="amp20">Ampliada 20h</option><option value="amp30">Ampliada 30h</option></select></div>
-        <div class="change" id="pm-aplicar">Aplicar a este município</div>
+        <button type="button" class="change" id="pm-aplicar">Aplicar a este município</button>
       </div>
       <div class="mt-row" style="margin-top:14px;">
-        <div class="change" onclick="document.getElementById('in-backup').click()">⤒ Trazer modalidades e histórico de um backup antigo da carteira (.json)</div>
+        <button type="button" class="change" onclick="document.getElementById('in-backup').click()">Importar backup antigo da carteira (.json)</button>
         <input type="file" id="in-backup" accept=".json,application/json">
       </div>
-      <p class="mt-hint">O backup antigo é o arquivo "carteira-repasses-aps-AAAA-MM-DD.json" exportado pela versão anterior do painel (1.x). Ele traz as modalidades que você já tinha ajustado e quadrimestres antigos que não estão nos relatórios novos.</p>
+      <p class="mt-hint">O backup antigo é o arquivo "carteira-repasses-aps-AAAA-MM-DD.json" exportado pela versão 1.x do painel. Ele traz modalidades ajustadas e quadrimestres antigos.</p>
       <div class="mt-log" id="log-params"></div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3><span class="mt-step">4</span>Conferir e gerar os arquivos</h3><p>Confira o resumo antes de publicar.</p></div>
+    <div class="card-h"><h2><span class="mt-step">4</span>Conferir e gerar os arquivos</h2><p>Confira o resumo antes de publicar.</p></div>
     <div class="card-b">
       <div class="mt-kv" id="mt-resumo"></div>
       <div id="mt-resumo-tab"></div>
       <div class="mt-log" id="mt-avisos"></div>
       <div class="mt-row" style="margin-top:16px;">
-        <div class="change primary" id="btn-baixar-uf">⤓ Baixar dados dos estados</div>
-        <div class="change primary" id="btn-baixar-clientes">⤓ Baixar lista de clientes</div>
+        <button type="button" class="change primary" id="btn-baixar-uf">Baixar dados dos estados</button>
+        <button type="button" class="change primary" id="btn-baixar-clientes">Baixar lista de clientes</button>
       </div>
       <p class="mt-hint">O navegador pode perguntar se a página pode baixar vários arquivos de uma vez: responda que sim.</p>
       <ol class="mt-steps-final">
@@ -124,7 +159,7 @@
       </ol>
     </div>
   </div>
-</div>
+</main>
 
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="../site/js/dados.js"></script>
@@ -140,5 +175,17 @@
 <script src="../site/js/resumo.js"></script>
 <script src="js/leitura-siaps.js"></script>
 <script src="js/manutencao.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(dark)document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme','dark');
+    try{localStorage.setItem('painel-repasses-tema',dark?'light':'dark');}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>

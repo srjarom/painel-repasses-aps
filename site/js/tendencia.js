@@ -61,7 +61,7 @@ function trendTexto(t,compact){
 }
 function trendChipHTML(t,cls){
   const d=t&&t.ausente?'aus':(!t||t.dir==null?'na':(t.dir>0?'up':t.dir<0?'dn':'eq'));
-  const ic=d==='aus'?'⚠':d==='na'?'–':TREND_ICON[t.dir];
+  const ic=d==='aus'?'!':d==='na'?'–':TREND_ICON[t.dir];
   return `<span class="trend-chip ${d}${cls?' '+cls:''}"><span class="ti" aria-hidden="true">${ic}</span>${trendTexto(t,cls==='compact')}</span>`;
 }
 let trendFilter='all';   // 'all' | 'up' | 'eq' | 'dn' — filtra mapa e ranking
@@ -98,7 +98,7 @@ function renderTrendStrip(rows){
       ${chip('up','up','▲',up.length===1?'subiu':'subiram',up.length,up.length?'+'+fmtC(soma(up)):'',up.length?'+ '+fmtBRL(soma(up))+'/mês':'')}
       ${chip('eq','eq','=',eq.length===1?'igual':'iguais',eq.length,'')}
       ${chip('dn','dn','▼',dn.length===1?'caiu':'caíram',dn.length,dn.length?'−'+fmtC(-soma(dn)):'',dn.length?'− '+fmtBRL(-soma(dn))+'/mês':'')}
-      ${perd.length?chip('perda','warn','⚠','com equipes a menos',perd.length,'−'+fmtC(perd.reduce((s2,r)=>s2+r.perda.impacto,0)),'impacto estimado − '+fmtBRL(perd.reduce((s2,r)=>s2+r.perda.impacto,0))+'/mês'):''}
+      ${perd.length?chip('perda','warn','','com equipes a menos',perd.length,'−'+fmtC(perd.reduce((s2,r)=>s2+r.perda.impacto,0)),'impacto estimado − '+fmtBRL(perd.reduce((s2,r)=>s2+r.perda.impacto,0))+'/mês'):''}
     </div>`;
 }
 function selectMapMuni(id,opts={}){
@@ -139,14 +139,14 @@ function renderMapDetail(){
   el.innerHTML=`<div class="rd-card">
     <div class="rd-top"><div class="rd-name">${esc(r.entry.nomeMuni)}</div><button type="button" class="rd-x" aria-label="Fechar" title="Fechar" onclick="selectMapMuni(null)">×</button></div>
     <div class="rd-sub">${esc(r.entry.uf||'')} · IBGE ${esc(r.entry.ibge||r.entry.id)} ${cli}</div>
-    <button type="button" class="rd-open-top" onclick="openFromCarteira('${id}')">Abrir relatório do município <span aria-hidden="true">→</span></button>
+    <button type="button" class="rd-open-top" onclick="openFromCarteira('${id}')">Abrir relatório do município</button>
     <div class="rd-trend">${trendChipHTML(r.trend,'big')}</div>
     <dl class="rd-kv">
       <div><dt>Repasse ${esc(qCode(r.last.quad))}</dt><dd>${fmtBRL(r.last.total)}<small>/mês</small></dd></div>
       <div><dt>Do potencial</dt><dd>${r.pct}%</dd></div>
       <div><dt>Margem em aberto</dt><dd>${fmtBRL(Math.max(0,r.gap))}<small>/mês</small></dd></div>
     </dl>
-    ${temAlertaEquipes(r.perda)?`<div class="rd-warn"><b>⚠ ${r.perda.ausente?'Fora do relatório mais recente':'Equipes a menos'}:</b> ${esc(perdaTexto(r.perda))}.${r.perda.impacto>0?` Impacto estimado: −${fmtBRL(r.perda.impacto)}/mês.`:''}</div>`:''}
+    ${temAlertaEquipes(r.perda)?`<div class="rd-warn"><b>${r.perda.ausente?'Fora do relatório mais recente':'Equipes a menos'}:</b> ${esc(perdaTexto(r.perda))}.${r.perda.impacto>0?` Impacto estimado: −${fmtBRL(r.perda.impacto)}/mês.`:''}</div>`:''}
     ${worst?`<div class="rd-worst"><b>Indicador mais crítico:</b> ${esc(TYPE_META_IND[worst.tipo]||worst.tipo)} · ${esc(worst.item.indicador)} (${Math.round(worst.item.score*100)}%)</div>`:''}
   </div>`;
 }

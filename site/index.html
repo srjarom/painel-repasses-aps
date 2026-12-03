@@ -16,14 +16,15 @@
 <div class="nav">
   <div class="in">
     <div class="brand">
-      <img class="gb-logo" src="img/logo-governanca-brasil-fundo-escuro.png" alt="Governança Brasil">
+      <img class="gb-logo gb-logo-light" src="img/logo-governanca-brasil-fundo-claro.png" alt="Governança Brasil">
+      <img class="gb-logo gb-logo-dark" src="img/logo-governanca-brasil-fundo-escuro.png" alt="Governança Brasil">
       <div class="brand-div"><div class="nm">Painel de Repasses APS</div></div>
     </div>
-    <div class="navtabs" id="navtabs">
-      <div class="tab" id="nav-tab-carteira">Painel</div>
-      <div class="tab" id="nav-tab-guia">Como funciona<span class="t-long"> o repasse</span></div>
-      <div class="tab" id="nav-tab-sobre">Sobre<span class="t-long"> o painel</span></div>
-    </div>
+    <nav class="navtabs" id="navtabs" aria-label="Navegação principal">
+      <button type="button" class="tab" id="nav-tab-carteira">Painel</button>
+      <button type="button" class="tab" id="nav-tab-guia">Como funciona<span class="t-long"> o repasse</span></button>
+      <button type="button" class="tab" id="nav-tab-sobre">Sobre<span class="t-long"> o painel</span></button>
+    </nav>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro" title="Alternar modo claro/escuro">
       <svg class="ic-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg class="ic-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -48,9 +49,14 @@
       <div class="muni-id"><h2 id="muni-name">—</h2><span class="muni-meta"><span id="uf-code">—</span> · IBGE <span id="ibge-code">—</span></span></div>
     </div>
     <div class="tb-tools idbar-actions muni-acts">
-      <div class="change primary" id="btn-pdf" role="button" tabindex="0" onclick="generatePDF()">⤓ Relatório do quadrimestre (PDF)</div>
-      <div class="change disabled" id="btn-resumo" role="button" tabindex="0" onclick="generatePDFResumo()">▤ Resumo p/ secretário</div>
-      <div class="idbar-actions" id="raiox-actions" style="display:none;"><div class="change" role="button" tabindex="0" onclick="generatePDFRaioX()" title="PDF do Raio-X por indicador">⤓ Raio-X (PDF)</div></div>
+      <div class="busca-global busca-muni-wrap">
+        <label for="busca-muni" class="sr-only">Trocar de município</label>
+        <svg class="bg-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="busca-muni" class="busca-input" list="busca-lista" placeholder="Trocar município" autocomplete="off">
+      </div>
+      <button type="button" class="change primary" id="btn-pdf" onclick="generatePDF()">Relatório do quadrimestre (PDF)</button>
+      <button type="button" class="change disabled" id="btn-resumo" onclick="generatePDFResumo()" disabled title="Selecione o Estrato IED em Parâmetros do cálculo para gerar o resumo">Resumo p/ secretário</button>
+      <div class="idbar-actions" id="raiox-actions" style="display:none;"><button type="button" class="change" id="btn-pdf-raiox" onclick="generatePDFRaioX()" title="PDF do Raio-X por indicador">Raio-X (PDF)</button></div>
     </div>
   </div>
 </section>
@@ -59,11 +65,11 @@
   <div id="results" class="muni-grid">
     <div class="muni-main">
       <div class="tabs-row muni-tabs-row">
-    <div class="sec-tabs" id="sec-tabs">
-      <div class="sec-tab active" data-sec="geral">Visão geral</div>
-      <div class="sec-tab" data-sec="raiox">Raio-X por indicador<span class="sec-flag" id="sec-flag-raiox"></span></div>
-      <div class="sec-tab" data-sec="diag">Diagnóstico<span class="sec-flag" id="sec-flag-diag"></span></div>
-      <div class="sec-tab" data-sec="detalhe">Detalhamento</div>
+    <div class="sec-tabs" id="sec-tabs" role="tablist" aria-label="Seções do município">
+      <button type="button" class="sec-tab active" role="tab" aria-selected="true" aria-controls="sec-geral" data-sec="geral">Visão geral</button>
+      <button type="button" class="sec-tab" role="tab" aria-selected="false" aria-controls="sec-raiox" data-sec="raiox">Raio-X por indicador<span class="sec-flag" id="sec-flag-raiox"></span></button>
+      <button type="button" class="sec-tab" role="tab" aria-selected="false" aria-controls="sec-diag" data-sec="diag">Diagnóstico<span class="sec-flag" id="sec-flag-diag"></span></button>
+      <button type="button" class="sec-tab" role="tab" aria-selected="false" aria-controls="sec-detalhe" data-sec="detalhe">Detalhamento</button>
     </div>
       </div>
     <div id="sec-tabpanels">
@@ -73,15 +79,15 @@
         <div class="card-h ch-row">
           <div><h3>Evolução do repasse mensal</h3><div class="evo-resumo" id="evo-resumo"></div></div>
           <div class="map-metrics" id="evo-modo" role="group" aria-label="Tipo de gráfico">
-            <div class="map-metric-btn active" data-modo="curva" role="button" tabindex="0" aria-pressed="true">Evolução</div>
-            <div class="map-metric-btn" data-modo="composicao" role="button" tabindex="0" aria-pressed="false">Composição</div>
+            <button type="button" class="map-metric-btn active" data-modo="curva" aria-pressed="true">Evolução</button>
+            <button type="button" class="map-metric-btn" data-modo="composicao" aria-pressed="false">Composição</button>
           </div>
         </div>
         <div class="card-b evo-b"><div class="evo-canvas"><canvas id="chart-repasse" role="img" aria-label="Gráfico da evolução do repasse mensal do município"></canvas></div><p class="evo-nota" id="evo-nota"></p></div>
       </div>
 
       <div class="bytype-head">
-        <h3>Onde estão os ganhos e as lacunas — por tipo de equipe</h3>
+        <h3>Ganhos e margens por tipo de equipe</h3>
         <p id="bytype-sub">Repasse mensal de cada tipo de equipe no quadrimestre mais recente e a margem que ainda pode ser conquistada.</p>
       </div>
       <div class="bytype-grid" id="bytype-grid"></div>
@@ -92,7 +98,7 @@
         <div class="card-h" style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
           <div>
             <h3>Raio-X por indicador</h3>
-            <p>Mostra, indicador por indicador, por que uma equipe não chega a "Ótimo" — a nota de cada indicador de Qualidade, por tipo de equipe, no quadrimestre mais recente.</p>
+            <p>Nota de cada indicador de Qualidade por tipo de equipe no quadrimestre mais recente, mostrando onde a equipe deixou de atingir "Ótimo".</p>
           </div>
         </div>
         <div class="card-b">
@@ -111,7 +117,7 @@
           </div>
         </div>
         <div class="foot" id="raiox-foot" style="display:none;padding:14px 22px;border-top:1px solid var(--line);">
-          <b>Como ler.</b> A nota de cada indicador é a média ponderada das equipes classificadas nele, usando os pesos oficiais do SIAPS (Regular 0,25 · Suficiente 0,50 · Bom 0,75 · Ótimo 1). Quanto mais perto de 0%, mais esse indicador específico está pesando para a equipe não atingir "Ótimo" — é o ponto de partida mais preciso para uma agenda técnica. Quadrimestre de referência: <span id="raiox-quad-ref"></span>.
+          <b>Como ler.</b> A nota de cada indicador é a média ponderada das equipes classificadas nele, usando os pesos oficiais do SIAPS (Regular 0,25; Suficiente 0,50; Bom 0,75; Ótimo 1). Quanto mais próxima de 0%, mais esse indicador pesa para a equipe não atingir "Ótimo". Quadrimestre de referência: <span id="raiox-quad-ref"></span>.
         </div>
       </div>
     </div>
@@ -120,12 +126,12 @@
       <div class="diag-wrap" id="diag-wrap" style="display:none;">
         <div class="diag-head">
           <h3>Diagnóstico e oportunidades</h3>
-          <p>Pontos identificados automaticamente na série histórica deste município — sinais de que uma agenda técnica presencial pode agregar valor.</p>
+          <p>Pontos levantados na série histórica deste município para orientar a conversa e a agenda técnica.</p>
         </div>
         <div class="diag-grid" id="diag-grid"></div>
         <div class="diag-more" id="diag-more"></div>
       </div>
-      <div class="ind-empty-hint" id="diag-empty-hint" style="display:none;">Nenhum ponto de atenção identificado automaticamente para este município neste momento — os indicadores estão dentro do esperado na série histórica.</div>
+      <div class="ind-empty-hint" id="diag-empty-hint" style="display:none;">Nenhum ponto de atenção encontrado na série histórica deste município. Os indicadores estão dentro do esperado.</div>
     </div>
 
     <div class="sec-panel sec-inactive" id="sec-detalhe">
@@ -159,11 +165,11 @@
     <aside class="muni-side" aria-label="Resumo do município">
       <div class="headline" id="headline"></div>
       <div class="alerta-muni" id="alerta-equipes-muni" role="status" style="display:none;"></div>
-      <details class="side-sec muni-params" id="muni-params" open>
-        <summary>Parâmetros do cálculo</summary>
+      <details class="side-sec muni-params" id="muni-params">
+        <summary><span>Parâmetros do cálculo</span><small class="mp-sum" id="muni-params-sum"></small></summary>
     <div class="parambar">
       <div class="pfield">
-        <label>Estrato IED <span class="auto-badge" id="estrato-badge">definido automaticamente</span></label>
+        <label for="sel-estrato">Estrato IED <span class="auto-badge" id="estrato-badge">definido automaticamente</span></label>
         <select id="sel-estrato">
           <option value="">— selecione —</option>
           <option value="1">Estrato I</option><option value="2">Estrato II</option>
@@ -172,23 +178,23 @@
         <div class="hint" id="estrato-hint">Anexo VI da <a href="https://www.in.gov.br/web/dou/-/portaria-gm/ms-n-3.493-de-10-de-abril-de-2024-553573811" target="_blank">Portaria 3.493/2024</a></div>
       </div>
       <div class="pfield" id="field-eap" style="display:none;">
-        <label>Modalidade eAP</label>
+        <label for="sel-eap">Modalidade eAP</label>
         <select id="sel-eap"><option value="30">30 horas</option><option value="20">20 horas</option></select>
       </div>
       <div class="pfield" id="field-esb" style="display:none;">
-        <label>Modalidade eSB</label>
+        <label for="sel-esb">Modalidade eSB</label>
         <select id="sel-esb"><option value="II_comum">eSB II comum</option><option value="I_comum">eSB I comum</option><option value="II_quil">eSB II quil/assent</option><option value="I_quil">eSB I quil/assent</option></select>
       </div>
       <div class="pfield" id="field-emulti" style="display:none;">
-        <label>Modalidade eMulti</label>
+        <label for="sel-emulti">Modalidade eMulti</label>
         <select id="sel-emulti"><option value="complementar">Complementar</option><option value="ampliada">Ampliada</option><option value="estrategica">Estratégica</option></select>
       </div>
       <div class="pfield" id="field-ecr" style="display:none;">
-        <label>Modalidade eCR</label>
+        <label for="sel-ecr">Modalidade eCR</label>
         <select id="sel-ecr"><option value="I">eCR I</option><option value="II">eCR II</option><option value="III">eCR III</option></select>
       </div>
       <div class="pfield" id="field-eapp" style="display:none;">
-        <label>Modalidade eAPP</label>
+        <label for="sel-eapp">Modalidade eAPP</label>
         <select id="sel-eapp"><option value="ess20">Essencial 20h</option><option value="ess30">Essencial 30h</option><option value="amp20">Ampliada 20h</option><option value="amp30">Ampliada 30h</option></select>
       </div>
       <div class="pfield grow" id="field-destinatario">
@@ -197,7 +203,7 @@
         <div class="hint">Aparece no cabeçalho do PDF como "Para: …"</div>
       </div>
     </div>
-    <div class="sim-note sim-mod"><b>Modalidades: opcional.</b> Não são públicas. O estrato vem da Portaria (Anexo VI), mas a modalidade das equipes não aparece no relatório do SIAPS: o painel assume eAP 30h, eSB II comum, eMulti Complementar, eCR I e eAPP Essencial 20h. Se o município informar as modalidades reais, ajuste acima — a estimativa e os PDFs gerados agora passam a usar esses valores (não fica salvo).</div>
+    <div class="sim-note sim-mod"><b>Modalidades (opcional):</b> não são públicas no SIAPS. O estrato vem da Portaria (Anexo VI), e o painel assume eAP 30h, eSB II comum, eMulti Complementar, eCR I e eAPP Essencial 20h. Se o município informar as modalidades reais, ajuste acima para recalcular a tela e os PDFs (não fica salvo).</div>
       </details>
     </aside>
   </div>
@@ -212,9 +218,8 @@
 <section class="guide" id="guide">
   <div class="guide-in">
     <div class="tut-head">
-      <span class="tut-kicker">Para quem conversa com o município</span>
       <h2>Como funciona o repasse, em resumo</h2>
-      <p>Pensado pra quem apresenta esses números ao cliente sem precisar dominar a Saúde Pública por dentro.</p>
+      <p>Guia prático para quem apresenta esses números ao município, sem precisar dominar as regras da Saúde Pública.</p>
     </div>
 
     <!-- a conta inteira numa linha -->
@@ -400,33 +405,30 @@
 <div id="view-sobre" style="display:none;">
 <section class="guide sobre" id="sobre">
   <div class="guide-in">
-    <button type="button" class="sobre-voltar" id="sobre-voltar" style="display:none;">← Voltar para onde eu estava</button>
+    <button type="button" class="sobre-voltar" id="sobre-voltar" style="display:none;">Voltar para onde eu estava</button>
     <div class="tut-head">
-      <span class="tut-kicker">Sobre o painel</span>
       <h2>Para que serve este painel</h2>
-      <p>Saber como um município está — com números públicos, em poucos minutos — para preparar conversas com prefeitos e secretários de saúde, investigar chamados técnicos e planejar ações de retenção e manutenção dos clientes.</p>
+      <p>Consultar a situação de um município em poucos minutos, usando dados públicos do SIAPS, para preparar reuniões com gestores, investigar chamados técnicos e apoiar ações de retenção.</p>
     </div>
 
     <h3 class="g-sec" id="sobre-porque">Por que ele existe</h3>
     <div class="sb-tres">
-      <div class="sb-card"><b>Os dados existem, mas estão espalhados</b><p>O Ministério da Saúde publica no SIAPS como as equipes de cada município foram avaliadas — em planilhas grandes, um quadrimestre por vez, difíceis de ler.</p></div>
-      <div class="sb-card"><b>O trabalho costumava começar sem base</b><p>Reuniões com gestores aconteciam sem uma estimativa de quanto o município recebe ou de se o repasse sobe ou cai — e a investigação técnica pedia agendas longas, presenciais ou remotas, até achar onde estava o problema.</p></div>
-      <div class="sb-card"><b>O painel dá uma leitura própria, com fatos</b><p>Junta os relatórios, estima o repasse, compara os quadrimestres e aponta equipes e indicadores com dificuldade. Conversas, investigações e ações de retenção partem da avaliação de dados, não de percepções — e boa parte da investigação pode ser feita a distância, deixando a ida ao município para a conversa e a entrega ao gestor.</p></div>
+      <div class="sb-card"><b>Os dados existem, mas estão espalhados</b><p>O Ministério da Saúde publica no SIAPS como as equipes de cada município foram avaliadas, mas em planilhas extensas, um quadrimestre por vez e difíceis de cruzar.</p></div>
+      <div class="sb-card"><b>O trabalho costumava começar sem base</b><p>Reuniões com gestores aconteciam sem estimativa de repasse ou tendência, e a investigação técnica exigia agendas longas até localizar o problema.</p></div>
+      <div class="sb-card"><b>Leitura própria, com fatos</b><p>O painel reúne os relatórios, estima o repasse, compara quadrimestres e aponta equipes e indicadores críticos. Boa parte da apuração já pode ser feita a distância, deixando a visita para a entrega ao gestor.</p></div>
     </div>
 
     <h3 class="g-sec">Para quem é</h3>
     <div class="sb-publicos">
       <button type="button" class="sb-pub" data-alvo="sobre-gestao">
-        <span class="sb-pub-ic" aria-hidden="true">🤝</span>
         <b>Gestão e equipe comercial</b>
-        <p>Preparar visitas, reuniões e contatos, entender o momento do município e encontrar oportunidades de serviço e de retenção — sem precisar dominar a Saúde Pública.</p>
-        <span class="sb-pub-go">Ver como usar →</span>
+        <p>Preparar visitas, reuniões e contatos, entender o momento do município e encontrar oportunidades de serviço e de retenção, sem precisar dominar a Saúde Pública.</p>
+        <span class="sb-pub-go">Ver como usar</span>
       </button>
       <button type="button" class="sb-pub" data-alvo="sobre-tecnico">
-        <span class="sb-pub-ic" aria-hidden="true">🛠️</span>
         <b>Consultor técnico e analista</b>
-        <p>Cortar caminho num chamado (“os indicadores caíram”): ver qual equipe e qual indicador caiu e ir direto ao que revisar no sistema.</p>
-        <span class="sb-pub-go">Ver o roteiro técnico →</span>
+        <p>Cortar caminho num chamado (“os indicadores caíram”): identificar qual equipe e qual indicador caiu e ir direto ao que revisar no sistema.</p>
+        <span class="sb-pub-go">Ver o roteiro técnico</span>
       </button>
     </div>
     <nav class="g-nav" aria-label="Seções desta página">
@@ -437,14 +439,14 @@
     <h3 class="g-sec" id="sobre-gestao">Para a gestão e a equipe comercial</h3>
     <h4 class="sb-sub">O que dá para descobrir de cada município</h4>
     <dl class="sb-perguntas">
-      <div><dt>Quanto recebe por mês na Atenção Primária?</dt><dd>Cartão azul da tela do município, com a faixa possível do valor.</dd></div>
+      <div><dt>Quanto recebe por mês na Atenção Primária?</dt><dd>Cartão principal da tela do município, com a faixa possível do valor.</dd></div>
       <div><dt>O repasse está subindo ou caindo?</dt><dd>Selo de tendência e gráfico de evolução por quadrimestre.</dd></div>
       <div><dt>Quanto ainda dá para ganhar com as equipes que já existem?</dt><dd>Margem em aberto e os cartões por tipo de equipe.</dd></div>
       <div><dt>Alguma equipe sumiu do relatório?</dt><dd>Alerta de equipes a menos. Pode ser descredenciamento, mas também configuração: profissionais que existem no CNES e não estão vinculados à equipe no sistema, equipe sem produção, ou que foi substituída ou virou outra. Precisa ser confirmado.</dd></div>
       <div><dt>Em quais indicadores as equipes foram mal avaliadas?</dt><dd>Abas Raio-X por indicador e Diagnóstico.</dd></div>
       <div><dt>Como o município se compara aos outros do estado?</dt><dd>Mapa e Ranking do painel do estado.</dd></div>
     </dl>
-    <h4 class="sb-sub" id="sobre-visita">Como preparar uma visita ou um contato — o dever de casa</h4>
+    <h4 class="sb-sub" id="sobre-visita">Como preparar uma visita ou um contato</h4>
     <div class="sb-visita">
       <ol class="sb-passos">
         <li><b>Busque o município</b> no topo da tela e abra o relatório dele.</li>
@@ -470,7 +472,7 @@
 
     <!-- ===== CONSULTOR TÉCNICO ===== -->
     <h3 class="g-sec" id="sobre-tecnico">Para o consultor técnico</h3>
-    <p class="sb-lead">Quando chega um chamado ou um comentário — “os indicadores estão todos baixos”, “perdemos recurso” — quase nunca vem junto qual equipe, qual indicador ou desde quando. O painel responde isso antes da visita ou do contato, e a investigação — muitas vezes remota — já começa no ponto certo.</p>
+    <p class="sb-lead">Quando chega um chamado (“os indicadores estão baixos”, “perdemos recurso”), quase nunca vem junto qual equipe, qual indicador ou desde quando. O painel responde isso antes do contato, e a investigação já começa no ponto certo.</p>
     <ol class="sb-fluxo">
       <li><span class="g-n">1</span><div><b>Abra o município</b><p>Veja a tendência e se há <b>equipes a menos</b>. Antes de concluir que foi descredenciamento, confira se os profissionais estão vinculados à equipe no sistema e no CNES, se a equipe tem produção e se não foi substituída ou virou outra.</p></div></li>
       <li><span class="g-n">2</span><div><b>Raio-X por indicador</b><p>Escolha o tipo de equipe e veja os indicadores <b>em prioridade</b> (nota abaixo de 50%) e quantas equipes estão em Regular.</p></div></li>
@@ -486,9 +488,9 @@
     <div class="gt-lista" id="sobre-tec-lista"></div>
 
     <!-- ===== LIMITES ===== -->
-    <h3 class="g-sec" id="sobre-limites">O que o painel não sabe — e como falar sobre isso</h3>
+    <h3 class="g-sec" id="sobre-limites">O que o painel não sabe e como falar sobre isso</h3>
     <div class="sb-aviso">
-      <b>Os valores em reais são estimativas.</b> Eles servem para acompanhar tendências e encontrar oportunidades — não para afirmar quanto o município recebeu. O valor oficial é o do <b>Fundo Nacional de Saúde</b> (consulta pública de pagamentos por município).
+      <b>Os valores em reais são estimativas.</b> Eles servem para acompanhar tendências e encontrar oportunidades, não para afirmar quanto o município recebeu. O valor oficial é o do <b>Fundo Nacional de Saúde</b> (consulta pública de pagamentos por município).
     </div>
     <div class="sb-sabe">
       <div class="sb-col ok"><span class="sb-tag">Vem do relatório público</span><ul>
@@ -542,7 +544,7 @@
 <section class="topbar" aria-label="Brasil">
   <div class="in tb-row">
     <div class="tb-loc">
-      <h2 class="tb-title">Repasses da Atenção Primária — Brasil</h2>
+      <h2 class="tb-title">Repasses da Atenção Primária no Brasil</h2>
       <div class="tb-sub" id="br-info"></div>
     </div>
     <div class="busca-global">
@@ -562,10 +564,10 @@
       <div class="card-h ch-row">
         <h3>Mapa do Brasil</h3>
         <div class="map-metrics" id="br-metrics" role="group" aria-label="Cor do mapa">
-          <div class="map-metric-btn active" data-metric="gap" role="button" tabindex="0" aria-pressed="true">Margem em aberto</div>
-          <div class="map-metric-btn" data-metric="pct" role="button" tabindex="0" aria-pressed="false">% do potencial</div>
-          <div class="map-metric-btn" data-metric="total" role="button" tabindex="0" aria-pressed="false">Repasse atual</div>
-          <div class="map-metric-btn" data-metric="trend" role="button" tabindex="0" aria-pressed="false">Variação</div>
+          <button type="button" class="map-metric-btn active" data-metric="gap" aria-pressed="true">Margem em aberto</button>
+          <button type="button" class="map-metric-btn" data-metric="pct" aria-pressed="false">% do potencial</button>
+          <button type="button" class="map-metric-btn" data-metric="total" aria-pressed="false">Repasse atual</button>
+          <button type="button" class="map-metric-btn" data-metric="trend" aria-pressed="false">Variação</button>
         </div>
       </div>
       <div class="card-b br-map-b">
@@ -644,10 +646,10 @@
           <button type="button" class="tab-btn warn" role="tab" id="tab-perda" aria-selected="false" aria-controls="painel-perda" data-aba="perda">Equipes a menos <span class="tab-n" id="tab-perda-n"></span></button>
         </div>
         <div class="map-metrics" id="rsmap-metrics" role="group" aria-label="Cor do mapa">
-          <div class="map-metric-btn active" data-metric="trend" role="button" tabindex="0" aria-pressed="true">Tendência</div>
-          <div class="map-metric-btn" data-metric="gap" role="button" tabindex="0" aria-pressed="false">Margem em aberto</div>
-          <div class="map-metric-btn" data-metric="pct" role="button" tabindex="0" aria-pressed="false">% do potencial</div>
-          <div class="map-metric-btn" data-metric="total" role="button" tabindex="0" aria-pressed="false">Repasse atual</div>
+          <button type="button" class="map-metric-btn active" data-metric="trend" aria-pressed="true">Tendência</button>
+          <button type="button" class="map-metric-btn" data-metric="gap" aria-pressed="false">Margem em aberto</button>
+          <button type="button" class="map-metric-btn" data-metric="pct" aria-pressed="false">% do potencial</button>
+          <button type="button" class="map-metric-btn" data-metric="total" aria-pressed="false">Repasse atual</button>
         </div>
       </div>
 

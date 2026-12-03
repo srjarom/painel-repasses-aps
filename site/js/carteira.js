@@ -37,7 +37,7 @@ function renderCarteiraView(){
   if(trendFilter==='dn')rankRows=[...rankRows].sort((a,b)=>a.trend.delta-b.trend.delta);
   if(trendFilter==='perda')rankRows=[...rankRows].sort((a,b)=>(b.perda.ausente?1:0)-(a.perda.ausente?1:0)||b.perda.impacto-a.perda.impacto);
   const rt=document.getElementById('ranking-title'),rsub=document.getElementById('ranking-sub');
-  if(rt)rt.textContent=trendFilter==='perda'?'Ranking — municípios com equipes a menos':trendFilter==='up'?'Ranking — municípios em que o repasse subiu':trendFilter==='dn'?'Ranking — municípios em que o repasse caiu':trendFilter==='eq'?'Ranking — municípios com repasse igual ao anterior':'Ranking por margem em aberto';
+  if(rt)rt.textContent=trendFilter==='perda'?'Municípios com equipes a menos':trendFilter==='up'?'Municípios em que o repasse subiu':trendFilter==='dn'?'Municípios em que o repasse caiu':trendFilter==='eq'?'Municípios com repasse estável':'Ranking por margem em aberto';
   if(rsub)rsub.textContent=trendFilter==='perda'?`${rankRows.length} municípios · do maior impacto estimado para o menor`:trendFilter==='up'?`${rankRows.length} municípios · da maior alta para a menor`:trendFilter==='dn'?`${rankRows.length} municípios · da maior queda para a menor`:trendFilter==='eq'?`${rankRows.length} municípios · pela margem em aberto`:`${rankRows.length} municípios · do maior para o menor valor que ainda dá para conquistar por mês`;
 
   const totAtual=rows.reduce((s,r)=>s+r.last.total,0);
@@ -102,7 +102,7 @@ function renderRanking(){
     const tagCli=!R.filtrar&&R.cli.has(String(r.entry.id))?'<span class="cli-tag">cliente</span>':'';
     const antigo=quadKey(r.last.quad)!==carteiraRefKey?`<span class="rk-sub">último dado ${qShort(r.last.quad)}</span>`:'';
     const t=r.trend,d=t&&t.ausente?'aus':(!t||t.dir==null?'na':t.dir>0?'up':t.dir<0?'dn':'eq');
-    const tTxt=d==='aus'?'⚠ fora':d==='na'?'–':d==='eq'?'= igual':`${t.dir>0?'▲':'▼'} ${t.pct!=null?fmtPctBR(t.pct):fmtBRLcurto(Math.abs(t.delta))}`;
+    const tTxt=d==='aus'?'fora':d==='na'?'–':d==='eq'?'igual':`${t.dir>0?'▲':'▼'} ${t.pct!=null?fmtPctBR(t.pct):fmtBRLcurto(Math.abs(t.delta))}`;
     const id=esc(r.entry.id),nome=esc(r.entry.nomeMuni);
     h+=`<tr class="rk-row" onclick="openFromCarteira('${id}')" title="Abrir o relatório de ${nome}">`+
       `<td class="rk-pos">${pos}</td>`+

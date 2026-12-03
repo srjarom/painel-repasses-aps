@@ -111,7 +111,7 @@ function fmtPerda(v){
 }
 function tblRepasse(res){
   const t=document.getElementById('tbl-repasse');
-  let h='<thead><tr><th>Quadrim.</th><th>Fixo/IED</th><th>CVAT</th><th>Qualidade</th><th>Total</th><th title="Diferença para o potencial (tudo Ótimo) naquele quadrimestre">Perda/mês¹</th></tr></thead><tbody>';
+  let h='<thead><tr><th>Quadrim.</th><th>Fixo/IED</th><th>CVAT</th><th>Qualidade</th><th>Total</th><th title="Diferença para o potencial máximo (tudo Ótimo) naquele quadrimestre">Margem/mês¹</th></tr></thead><tbody>';
   res.forEach((r,i)=>{const c=i===res.length-1?' class="hl"':'';h+=`<tr${c}><td>${r.quad}</td><td>${fmtBRL(r.fixo)}</td><td>${fmtBRL(r.vin)}</td><td>${fmtBRL(r.qual)}</td><td>${fmtBRL(r.total)}</td><td>${fmtPerda(r.gap)}</td></tr>`;});
   const l=res[res.length-1];
   h+=`<tr class="total"><td>Potencial máximo</td><td>${fmtBRL(l.fixo)}</td><td>${fmtBRL(l.vinOt)}</td><td>${fmtBRL(l.qualOt)}</td><td>${fmtBRL(l.potencial)}</td><td>—</td></tr></tbody>`;
@@ -124,7 +124,7 @@ function tblRepasse(res){
     note.style.cssText='margin:10px 22px 16px;font-size:11.5px;color:var(--muted);';
     card.appendChild(note);
   }
-  if(note)note.textContent='¹ Diferença entre o repasse potencial (tudo "Ótimo") e o repasse efetivamente recebido naquele quadrimestre — a parte que já ficou para trás e não é mais recuperável, só evitável dali em diante.';
+  if(note)note.textContent='¹ Diferença entre o potencial máximo (tudo "Ótimo") e o repasse estimado naquele quadrimestre.';
 }
 // Equipes no relatório e Componente Fixo/IED por tipo — explica de onde vem cada variação do Fixo
 function tblEquipesFixo(res){

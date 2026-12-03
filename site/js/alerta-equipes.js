@@ -149,9 +149,9 @@ function renderAlertaCarteira(rows){
   const mostrar=perdaVerTodos?lista:lista.slice(0,20);
   const cli=clientesSet();
   // v4.4.1: cabeçalho de uma linha (com o atalho para o mapa) e resumo em três pílulas
-  let h=`<div class="card-h ch-row ae-head"><div><h3><span class="ae-ic" aria-hidden="true">⚠</span> Possível perda de equipes</h3>
-    <p>Menos equipes no relatório do SIAPS do que antes — é o que derruba o Componente Fixo/IED.</p></div>
-    <button type="button" class="ae-ver-mapa" onclick="setTrendFilter('perda')">${trendFilter==='perda'?'✓ Filtrando o mapa e o ranking':'Ver só esses no mapa'}</button></div>
+  let h=`<div class="card-h ch-row ae-head"><div><h3>Possível perda de equipes</h3>
+    <p>Menos equipes no relatório do SIAPS do que no período anterior, com impacto no Componente Fixo/IED.</p></div>
+    <button type="button" class="ae-ver-mapa" onclick="setTrendFilter('perda')">${trendFilter==='perda'?'Filtrando mapa e ranking':'Ver só esses no mapa'}</button></div>
     <div class="card-b">
     <div class="ae-sum">`;
   if(aus.length)h+=`<div class="ae-stat aus" title="${esc(aus.map(r=>r.entry.nomeMuni).join(', '))}"><b>${aus.length}</b> fora do relatório de ${esc(aus[0].perda.ausente.ref)}<span>${fmtBRL(aus.reduce((s,r)=>s+r.perda.ausente.repasse,0))}/mês em risco</span></div>`;
@@ -192,7 +192,7 @@ function renderAlertaMunicipio(res){
       ...p.antiga.map(x=>`<li><b>−${x.n} ${x.tipo}</b> desde ${qCode(x.desde)}<small>eram ${x.de} em ${qCode(x.deQuad)}</small></li>`)];
   const ganhos=!p.ausente&&p.ganhos&&p.ganhos.length
     ?`<div class="am-g">Entraram ${p.ganhos.map(x=>'+'+x.n+' '+x.tipo).join(', ')} no período (≈ +${fmtBRL(p.ganhos.reduce((a,x)=>a+x.valor,0))}/mês)</div>`:'';
-  el.innerHTML=`<div class="am-head"><span class="am-ic" aria-hidden="true">⚠</span><b>${p.ausente?'Município fora do relatório':'Equipes a menos'}</b>`+
+  el.innerHTML=`<div class="am-head"><b>${p.ausente?'Município fora do relatório':'Equipes a menos'}</b>`+
     `${p.impacto>0?`<span class="am-imp" title="Impacto estimado">−${fmtBRL(p.impacto)}/mês</span>`:''}</div>`+
     `<ul class="am-list">${itens.join('')}</ul>${ganhos}`+
     `<details class="am-more"><summary>Entender</summary>${fixo?`<p>${fixo.trim()}</p>`:''}${perdaCompensacao(p)?`<p>${perdaCompensacao(p)}</p>`:''}<p>${PERDA_CAUSAS}</p></details>`;

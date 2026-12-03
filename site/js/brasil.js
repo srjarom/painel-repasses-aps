@@ -82,7 +82,7 @@ function renderBrasil(){
         <div class="mini gap"><div class="l">Margem em aberto</div><div class="v mono" title="${escHTML(fmtBRL(T.gap))}">+ ${fmtBRLcurto(T.gap)}</div></div>
         <div class="hl-bar"><div class="barwrap"><i style="width:${Math.min(100,pct)}%"></i></div><div class="barlbl">${pct}% do potencial já alcançado</div></div>
       </div>
-      <div class="hl-faixa"><span class="hl-est">Estimativa</span><p>Soma de ${fmtNum(T.municipios)} municípios em ${lista.length} estados, por mês, com a modalidade padrão das equipes — dado que o relatório público não traz.</p><button type="button" class="hl-why" onclick="abrirSobre('limites')">Por que é estimativa?</button></div>
+      <div class="hl-faixa"><span class="hl-est">Estimativa</span><p>Soma mensal de ${fmtNum(T.municipios)} municípios em ${lista.length} estados, usando a modalidade padrão das equipes (não informada no relatório público).</p><button type="button" class="hl-why" onclick="abrirSobre('limites')">Por que é estimativa?</button></div>
 `;
   }
   // dois quadros: como os municípios variaram e onde há equipes a menos
@@ -101,7 +101,7 @@ function renderBrasil(){
       </div>
     </div>
     <div class="kpi br-k${T.perda?' warn':''}">
-      <div class="kpi-l">⚠ Municípios com equipes a menos</div>
+      <div class="kpi-l">Municípios com equipes a menos</div>
       <div class="br-perda"><b>${fmtNum(T.perda)}</b><span>${T.perda?`impacto estimado<br><b class="br-imp">−${fmtBRLcurto(T.perdaImpacto)}/mês</b>`:'nenhum no momento'}</span></div>
       ${topPerda.length?`<div class="br-top"><span class="kpi-s">Onde mais aparece:</span>${topPerda.map(x=>
         `<button type="button" class="br-top-uf" onclick="irEstado('${x.uf}')" title="Abrir ${escHTML(x.nome)}: ${x.perda} municípios com equipes a menos">${x.uf} <b>${fmtNum(x.perda)}</b></button>`).join('')}</div>`:'<div class="kpi-s">nenhum município no momento</div>'}
@@ -123,7 +123,7 @@ function renderBrasilLista(lista){
     const d=x.delta>0?'up':x.delta<0?'dn':'eq';
     return`<button type="button" class="br-row" role="listitem" data-uf="${x.uf}" onclick="irEstado('${x.uf}')" title="Abrir ${escHTML(x.nome)}">
       <span class="br-pos">${brOrdem==='nome'?'':i+1}</span>
-      <span class="br-nome"><b>${escHTML(x.nome)}</b><small>${fmtNum(x.municipios)} municípios${x.perda?` · <span class="br-warn" title="${x.perda} município${x.perda>1?'s':''} com equipes a menos">⚠ ${x.perda}</span>`:''}</small></span>
+      <span class="br-nome"><b>${escHTML(x.nome)}</b><small>${fmtNum(x.municipios)} município${x.municipios===1?'':'s'}${x.perda?` · <span class="br-warn" title="${x.perda} município${x.perda>1?'s':''} com equipes a menos">${x.perda} c/ perda</span>`:''}</small></span>
       <span class="br-pct" title="${Math.round(x.pct)}% do potencial alcançado"><i style="width:${Math.min(100,x.pct)}%"></i></span>
       <span class="br-val"><b>${val(x)}</b><small>${lbl}</small></span>
       <span class="br-t ${d}" aria-label="variação">${d==='up'?'▲':d==='dn'?'▼':'='}</span>
@@ -215,7 +215,7 @@ function brTooltip(e,x){
     <div class="rsmap-tt-val">Repasse: ${fmtBRL(x.total)}/mês</div>
     <div class="rsmap-tt-val">Margem em aberto: ${fmtBRL(x.gap)}/mês · ${Math.round(x.pct)}% do potencial</div>
     <div class="rsmap-tt-val">${fmtVar(x.delta,x.deltaPct)} vs. anterior</div>
-    ${x.perda?`<div class="rsmap-tt-warn">⚠ ${x.perda} município${x.perda>1?'s':''} com equipes a menos</div>`:''}
+    ${x.perda?`<div class="rsmap-tt-warn">${x.perda} município${x.perda>1?'s':''} com equipes a menos</div>`:''}
     <div class="rsmap-tt-hint">Clique para abrir o estado</div>`;
   const rect=outer.getBoundingClientRect(),byPointer=e.type!=='focus'&&e.clientX!=null,tr=e.target.getBoundingClientRect();
   let px=byPointer?e.clientX-rect.left+14:tr.left-rect.left+tr.width/2,py=byPointer?e.clientY-rect.top-10:tr.top-rect.top;
@@ -265,21 +265,34 @@ function resolverBusca(txt,exato){
   return ach.length===1?{uf:ufDoIbge(ach[0][0]),m:ach[0][0]}:null;
 }
 (function initBusca(){
-  ['busca-br','busca-uf'].forEach(id=>{
+  ['busca-br','busca-uf','busca-muni'].forEach(id=>{
     const inp=document.getElementById(id);if(!inp)return;
     inp.addEventListener('focus',prepararBusca);
+    const wrap=inp.closest('.busca-global');
+    const setErro=msg=>{
+      inp.classList.toggle('notfound',!!msg);
+      if(!wrap)return;
+      let el=wrap.querySelector('.busca-erro');
+      if(msg){
+        if(!el){el=document.createElement('span');el.className='busca-erro';el.setAttribute('role','status');wrap.appendChild(el);}
+        el.textContent=msg;
+      }else if(el){el.remove();}
+    };
     // escolher na lista (change) só navega com o nome exato; Enter aceita o começo do nome
     const go=async(exato)=>{
       await prepararBusca();
       const r=resolverBusca(inp.value,exato);
       if(!r&&exato)return;
-      inp.classList.toggle('notfound',!r&&!!inp.value.trim());
-      if(!r)return;
+      if(!r){
+        if(inp.value.trim())setErro('Não encontrado — informe a UF se houver homônimo');
+        return;
+      }
+      setErro('');
       inp.value='';inp.blur();
       if(r.m)irMunicipio(r.m);else irEstado(r.uf);
     };
     inp.addEventListener('change',()=>go(true));
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(false);}});
-    inp.addEventListener('input',()=>inp.classList.remove('notfound'));
+    inp.addEventListener('input',()=>setErro(''));
   });
 })();

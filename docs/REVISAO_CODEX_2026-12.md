@@ -1,0 +1,33 @@
+# Revisão do `site/index.html` pelo Codex — 02/12/2026
+
+- **Quem revisou:** OpenAI Codex CLI 0.173.0 (modelo `gpt-6.2-sol`), em modo somente leitura, sem abrir no navegador e sem olhar `site/vendor/`.
+- **Base:** versão 4.16.3, com as alterações ainda não commitadas daquele momento. Os números de linha podem ter mudado desde então.
+- **Conferido à mão:** os itens "Mostrar mais/Mostrar todos" (`site/js/carteira.js`, linhas 124–126), `<p>` dentro de `<button>` (linhas 423–432) e o link sem `rel` (linha 178) procedem.
+- **Status:** nada corrigido ainda.
+
+---
+
+## Alta
+
+- **Linhas 680–681 — Os controles de paginação do ranking ficam fora da navegação por teclado.** `carteira.js` gera “Mostrar mais”, “Mostrar todos” e “Mostrar só os primeiros” como `div` com `onclick`. Quem usa apenas o teclado pode ficar restrito ao primeiro lote de municípios. Use `<button type="button">` com listeners e preserve o foco após atualizar a lista.
+
+## Média
+
+- **Linhas 267–271 — O texto branco da escala tem contraste insuficiente.** Pelas cores declaradas no CSS, “Suficiente” fica em **2,14:1** e “Bom” em **3,50:1**, abaixo dos **4,5:1** para o texto de 12 px. “Regular” também fica abaixo do mínimo, especialmente no tema escuro (**2,53:1**). Defina a cor do texto por faixa e verifique as combinações nos dois temas.
+- **Linhas 322–396 — As tabelas do guia podem ter colunas cortadas em telas estreitas.** As tabelas de cinco colunas não têm contêiner com rolagem horizontal, e `.guide-details` usa `overflow:hidden`. Quando a largura mínima das células ultrapassa a largura disponível, os valores à direita ficam fora da área visível. Envolva cada tabela em um contêiner com `overflow-x:auto` que possa ser operado por teclado. Aproveite os títulos existentes como `<caption>`.
+- **Linhas 68–76, 96, 110, 116, 125 e 137 — As abas do município e do Raio-X têm semântica incompleta.** No município, o JS atualiza `aria-selected` e usa `inert` nos painéis inativos, mas as abas continuam todas na ordem de Tab, sem navegação por setas. No Raio-X, as abas geradas também ficam todas tabuláveis. Isso torna o comportamento diferente das abas do estado e deixa os painéis sem associação semântica completa. Dê IDs às abas, associe os `tabpanel` com `aria-labelledby` e reaproveite o padrão de foco e setas do estado. Preserve o dimensionamento do gráfico ao ocultar o painel.
+- **Linhas 16–38, 217, 405, 543 e 605 — Falta um landmark principal e a navegação só indica a tela ativa visualmente.** `showView()` troca a visibilidade e a classe `active`, sem atualizar o estado acessível nem levar o foco ao conteúdo recém-aberto. Isso é especialmente perceptível ao acionar um controle que desaparece com a troca de tela. Use `<header>` e `<main>`, exponha o item atual com `aria-current` e mova o foco para o título da nova tela nas transições iniciadas pelo usuário. Use `h1` para o título principal de cada tela exibida.
+- **Linhas 80–86 — O nome acessível do gráfico não dá acesso à série e fica desatualizado no modo Composição.** O `canvas` mantém o rótulo “Gráfico da evolução” nos dois modos. O resumo gerado em `graficos.js` traz alguns totais e variações, sem os valores de todos os quadrimestres ou a composição por componente. Atualize o nome com o modo selecionado e ofereça uma tabela acessível com os mesmos dados.
+- **Linhas 36–38, 217, 405, 543, 605 e 767 — Sem JavaScript, a página fica no esqueleto de carregamento.** Todas as telas de conteúdo começam ocultas e dependem da inicialização para aparecer. O esqueleto também não oferece uma mensagem textual visível. Inclua um aviso em `<noscript>` e, para falhas de inicialização, substitua o esqueleto por uma mensagem de erro que oriente a reabrir o painel.
+- **Linhas 45, 57–59, 575, 661 e 733–740 — Os renderizadores dos mapas misturam dados com marcação, e os scripts inline dificultam uma CSP restritiva.** Em `brasil.js` e `mapa.js`, campos da geometria entram em atributos SVG por concatenação antes da atribuição a `innerHTML`. A revisão identificou esse ponto de risco nos dados publicados, sem demonstrar uma entrada controlável pelo usuário. Construa o SVG com `createElementNS`, valide IDs e geometria na geração dos dados e mova os handlers e o carimbo da versão para scripts locais. O HTML não declara CSP. Ao adotar uma, teste a política com os scripts locais e o carregamento por UF via `file://`.
+- **Linhas 730–731 e 744–767 — A tela inicial espera por recursos do gráfico municipal e da exportação de PDF.** Os scripts clássicos no fim do documento são executados em sequência antes de `inicio.js`. Só `jsPDF` e `fontes-pdf.js` somam cerca de **556 KiB** locais, carregados mesmo para quem só consulta o Brasil ou um estado. Carregue esse conjunto no primeiro uso do PDF e o Chart.js na primeira abertura do gráfico municipal, preservando a ordem de dependências e usando scripts locais compatíveis com `file://`.
+
+## Baixa
+
+- **Linhas 423–432 — Dois botões contêm `<p>`, fora do conteúdo permitido em `<button>`.** Os cartões podem ser renderizados pelos navegadores, mas a marcação é inválida. Troque os parágrafos por `span` estilizados como bloco ou use links internos com navegação e foco no destino.
+- **Linhas 226–234 e 273–276 — A fórmula depende de um nome acessível aplicado a uma `div` genérica.** O `aria-label` pode ser ignorado nesse elemento, enquanto os sinais `+` e `=` estão ocultos de tecnologias assistivas. Inclua a fórmula como texto acessível ou use uma estrutura semântica que associe a descrição aos componentes.
+- **Linha 178 — O link da Portaria usa `target="_blank"` sem `rel` explícito.** Navegadores modernos já aplicam `noopener` implicitamente nesse caso. Adicione `rel="noopener"` para declarar a intenção e cobrir navegadores antigos.
+- **Linhas 708–710 — A nota de privacidade não menciona as preferências salvas.** `tema.js` e `clientes.js` gravam o tema e o filtro de clientes em `localStorage` quando disponível. Especifique que o painel guarda essas preferências localmente e distinga isso dos dados digitados.
+- **Linhas 4–10 — Falta `meta description`.** O título identifica o painel e o viewport está configurado. Uma descrição curta pode ajudar a apresentar a página se ela for publicada na web. O impacto é baixo no uso interno via `file://`.
+
+**Em ordem.** A leitura estática encontrou 137 IDs únicos e confirmou os destinos dos arquivos locais referenciados diretamente. O HTML declara `pt-BR`, inclui labels nas buscas e nos seletores, fornece `alt` nos logos e usa fontes locais com `font-display: swap`. A revisão foi somente leitura, sem execução em navegador ou inspeção do código de `vendor`.

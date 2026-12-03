@@ -24,9 +24,18 @@ const sel=id=>document.getElementById(id).value;
 function showSecTab(sec){
   ['geral','raiox','diag','detalhe'].forEach(s=>{
     const panel=document.getElementById('sec-'+s);
-    if(panel)panel.classList.toggle('sec-inactive',s!==sec);
+    if(panel){
+      const inativo=s!==sec;
+      panel.classList.toggle('sec-inactive',inativo);
+      panel.inert=inativo;
+      panel.setAttribute('aria-hidden',inativo?'true':'false');
+    }
   });
-  document.querySelectorAll('.sec-tab').forEach(t=>t.classList.toggle('active',t.dataset.sec===sec));
+  document.querySelectorAll('.sec-tab').forEach(t=>{
+    const on=t.dataset.sec===sec;
+    t.classList.toggle('active',on);
+    t.setAttribute('aria-selected',on?'true':'false');
+  });
   if(typeof animarEntrada==='function')animarEntrada(document.getElementById('sec-'+sec));
   if(sec==='geral'){
     if(charts.r)charts.r.resize();
@@ -89,7 +98,18 @@ function recompute(){
   const res=compute(parsed.rows,p),last=res[res.length-1];
   lastRes=res;lastParams=p;
   const resumoBtn=document.getElementById('btn-resumo');
-  if(resumoBtn)resumoBtn.classList.toggle('disabled',!p.estrato);
+  if(resumoBtn){
+    resumoBtn.classList.toggle('disabled',!p.estrato);
+    resumoBtn.disabled=!p.estrato;
+    resumoBtn.title=!p.estrato?'Selecione o Estrato IED em Parâmetros do cálculo para gerar o resumo':'Gerar PDF de 1 página para o secretário';
+  }
+  const mpSum=document.getElementById('muni-params-sum');
+  if(mpSum){
+    const rom=['','I','II','III','IV'][Number(p.estrato)||0];
+    const estTxt=rom?`Estrato ${rom}`:'Estrato não definido';
+    const custom=p.eapMod!=='30'||p.esbMod!=='II_comum'||p.emultiMod!=='complementar'||p.ecrMod!=='I'||p.eappMod!=='ess20';
+    mpSum.textContent=`${estTxt} · ${custom?'modalidades ajustadas':'padrão'}`;
+  }
   const hl=document.getElementById('headline');
   if(!p.estrato){
     hl.innerHTML='<div class="needest">Selecione o <b>Estrato IED</b> do município para calcular o Componente Fixo e o repasse total.</div>';
@@ -137,7 +157,7 @@ function renderByType(res,hasEstrato){
   const grid=document.getElementById('bytype-grid');
   const last=res[res.length-1];
   const sub=document.getElementById('bytype-sub');
-  sub.textContent=`Repasse mensal de cada tipo de equipe em ${last.quad} e a margem que ainda pode ser conquistada — o CVAT tem um cartão próprio logo abaixo de ESF/eAP, já que é um componente que atravessa os dois tipos.`;
+  sub.textContent=`Repasse mensal de cada tipo de equipe em ${last.quad} e margem até o potencial máximo. O componente de Vínculo (CVAT) aparece em destaque junto de ESF e eAP.`;
   const order=TIPOS_EQUIPE.map(t=>t.k);   // só aparecem os tipos que o município tem (n>0)
   const cardsByType={};
   order.forEach(k=>{
